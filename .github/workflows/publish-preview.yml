@@ -51,9 +51,13 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y graphviz
 
+      - name: Update Publisher
+        run: |
+          chmod +x _updatePublisher.sh
+          ./_updatePublisher.sh -y
+
       - name: Build IG
         run: |
-          chmod +x _genonce.sh
           ./_genonce.sh
 
       - name: Setup Pages
